@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poornasri B · Portfolio</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0b0d15;
+      --bg-card: #141824;
+      --bg-card-hover: #1c2233;
+      --text-primary: #244ba7;
+      --text-secondary: #b0bcdb;
+      --accent: #6c8cff;
+      --accent-glow: rgba(108, 140, 255, 0.25);
+      --border-subtle: #2a3147;
+      --radius: 24px;
+      --transition: 0.25s ease;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    /* subtle grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ---------- NAVIGATION ---------- */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0 2.5rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #f0f3fa 0%, #6c8cff 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      padding: 1rem 0 3rem 0;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(108, 140, 255, 0.12);
+      color: var(--accent);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      width: fit-content;
+      border: 1px solid rgba(108, 140, 255, 0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 10vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(145deg, #6c8cff, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0d15;
+      box-shadow: 0 4px 16px rgba(108, 140, 255, 0.2);
+    }
+    .btn-primary:hover {
+      background: #7b99ff;
+      border-color: #7b99ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(108, 140, 255, 0.35);
+    }
+    .btn-outline:hover {
+      border-color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* ---------- SECTION TITLES ---------- */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 2.5rem 0 1.8rem 0;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-title span {
+      background: var(--accent);
+      width: 6px;
+      height: 30px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    /* ---------- SKILLS GRID ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0 1rem 0;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      padding: 1.2rem 0.6rem;
+      text-align: center;
+      border-radius: var(--radius);
+      border: 1px solid #1f263b;
+      transition: all var(--transition);
+      font-weight: 500;
+      font-size: 0.95rem;
+      backdrop-filter: blur(2px);
+    }
+    .skill-card i {
+      font-size: 2rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+    .skill-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px -12px rgba(108, 140, 255, 0.3);
+    }
+
+    /* ---------- CARDS (experience, projects, interests) ---------- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.8rem 1.8rem 2rem 1.8rem;
+      border: 1px solid #1f263b;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: #3e4870;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .card-header i {
+      font-size: 1.8rem;
+      color: var(--accent);
+      width: 2.2rem;
+    }
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .card .sub {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      letter-spacing: 0.2px;
+      margin-top: 0.15rem;
+    }
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0.6rem 0 0.8rem 0;
+      flex: 1;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.4rem;
+    }
+    .card-tags span {
+      background: rgba(108, 140, 255, 0.08);
+      border: 1px solid #293053;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #c8d2f0;
+      letter-spacing: 0.2px;
+    }
+
+    /* ---------- EDUCATION / CERTIFICATIONS ---------- */
+    .edu-item {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.4rem 2rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent);
+      border: 1px solid #1f263b;
+      border-left-width: 6px;
+      transition: background 0.2s;
+    }
+    .edu-item:hover {
+      background: var(--bg-card-hover);
+    }
+    .edu-item h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .edu-item .meta {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin: 0.2rem 0 0.3rem 0;
+    }
+    .edu-item .detail {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .strength-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+      margin: 0.8rem 0 1.5rem 0;
+    }
+    .strength-list li {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+    }
+    .strength-list i {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .lang-badge {
+      display: inline-block;
+      background: rgba(108, 140, 255, 0.1);
+      border: 1px solid #293053;
+      padding: 0.2rem 1.4rem;
+      border-radius: 40px;
+      margin-right: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ---------- CONTACT / FOOTER ---------- */
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding: 2.5rem 0 1rem 0;
+      border-top: 1px solid #1f263b;
+      margin-top: 2.5rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 1.8rem;
+    }
+    .social-links a {
+      color: var(--text-secondary);
+      font-size: 1.6rem;
+      transition: all var(--transition);
+    }
+    .social-links a:hover {
+      color: white;
+      transform: scale(1.1);
+    }
+    .footer-note {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 650px) {
+      body { padding: 1.5rem 1rem; }
+      .navbar { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; }
+      .hero h1 { font-size: 2.8rem; }
+      .btn { padding: 0.6rem 1.4rem; }
+      .card-grid { grid-template-columns: 1fr; }
+      .contact-bar { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 450px) {
+      .hero h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="logo">PB.</div>
+    <div class="nav-links">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#interests">Interests</a>
+      <a href="#education">Education</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <i class="fas fa-code" style="margin-right: 6px;"></i> ECE · Open for internships
+    </div>
+    <h1>
+      Poornasri B<br />
+      <span class="highlight">Electronics & Communication</span>
+    </h1>
+    <p>
+      Dedicated and self-driven engineer with a passion for embedded systems, 
+      web development, and continuous learning. Ready to contribute to impactful projects.
+    </p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn btn-primary">
+        <i class="fas fa-rocket"></i> My journey
+      </a>
+      <a href="#" class="btn btn-outline">
+        <i class="fas fa-file-pdf"></i> Resume
+      </a>
+      <a href="mailto:poornasrib1204@gmail.com" class="btn btn-outline">
+        <i class="fas fa-envelope"></i> Contact
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS (technical + soft) -->
+  <section id="skills">
+    <div class="section-title"><span></span> Technical & Soft Skills</div>
+    <div class="skills-grid">
+      <div class="skill-card"><i class="fab fa-java"></i> Java</div>
+      <div class="skill-card"><i class="fab fa-python"></i> Python</div>
+      <div class="skill-card"><i class="fas fa-code"></i> C</div>
+      <div class="skill-card"><i class="fas fa-microchip"></i> Embedded</div>
+      <div class="skill-card"><i class="fas fa-wifi"></i> IoT</div>
+      <div class="skill-card"><i class="fas fa-globe"></i> Web Dev</div>
+      <div class="skill-card"><i class="fas fa-comments"></i> Communication</div>
+      <div class="skill-card"><i class="fas fa-brain"></i> Problem Solving</div>
+    </div>
+    <!-- Soft skills as extra tags -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 0.8rem 0 0 0;">
+      <span style="background: rgba(108,140,255,0.06); border:1px solid #293053; padding:0.2rem 1.2rem; border-radius:40px; color:var(--text-secondary); font-size:0.85rem;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:6px;"></i>Adaptability</span>
+      <span style="background: rgba(108,140,255,0.06); border:1px solid #293053; padding:0.2rem 1.2rem; border-radius:40px; color:var(--text-secondary); font-size:0.85rem;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:6px;"></i>Continuous Learning</span>
+      <span style="background: rgba(108,140,255,0.06); border:1px solid #293053; padding:0.2rem 1.2rem; border-radius:40px; color:var(--text-secondary); font-size:0.85rem;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:6px;"></i>Active Listener</span>
+      <span style="background: rgba(108,140,255,0.06); border:1px solid #293053; padding:0.2rem 1.2rem; border-radius:40px; color:var(--text-secondary); font-size:0.85rem;"><i class="fas fa-check-circle" style="color:var(--accent); margin-right:6px;"></i>Self-Motivation</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & CERTIFICATIONS -->
+  <section id="experience">
+    <div class="section-title"><span></span> Experience & Certifications</div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-microchip"></i>
+          <div><h3>Advanced Embedded Systems</h3><div class="sub">Caliber Embedded · Intern</div></div>
+        </div>
+        <p>Worked on real-time embedded systems, sensor interfacing, and firmware development. Gained hands-on experience with microcontrollers and debugging.</p>
+        <div class="card-tags"><span>Embedded C</span><span>Arduino</span><span>IoT</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <i class="fab fa-python"></i>
+          <div><h3>Python Developer</h3><div class="sub">Codec Technologies · Intern</div></div>
+        </div>
+        <p>Developed automation scripts and data processing pipelines. Collaborated on backend logic and API integration for internal tools.</p>
+        <div class="card-tags"><span>Python</span><span>Flask</span><span>APIs</span></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <i class="fas fa-certificate"></i>
+          <div><h3>Certifications</h3><div class="sub">Programming & more</div></div>
+        </div>
+        <p><i class="fas fa-check-circle" style="color:var(--accent); width:1.2rem;"></i> C Programming<br>
+           <i class="fas fa-check-circle" style="color:var(--accent); width:1.2rem;"></i> Java Programming<br>
+           <i class="fas fa-trophy" style="color:var(--accent); width:1.2rem;"></i> Inter-college Symposium<br>
+           <i class="fas fa-microchip" style="color:var(--accent); width:1.2rem;"></i> Technical Events</p>
+        <div class="card-tags"><span>Java</span><span>C</span><span>Symposium</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA OF INTEREST (separate) -->
+  <section id="interests">
+    <div class="section-title"><span></span> Areas of Interest</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+      <span style="background: var(--bg-card); border:1px solid #1f263b; padding:0.6rem 1.8rem; border-radius:60px; font-weight:500;"><i class="fas fa-microchip" style="color:var(--accent); margin-right:8px;"></i>Embedded & IoT</span>
+      <span style="background: var(--bg-card); border:1px solid #1f263b; padding:0.6rem 1.8rem; border-radius:60px; font-weight:500;"><i class="fas fa-signal" style="color:var(--accent); margin-right:8px;"></i>Wireless Communication</span>
+      <span style="background: var(--bg-card); border:1px solid #1f263b; padding:0.6rem 1.8rem; border-radius:60px; font-weight:500;"><i class="fas fa-network-wired" style="color:var(--accent); margin-right:8px;"></i>Computer Networking</span>
+      <span style="background: var(--bg-card); border:1px solid #1f263b; padding:0.6rem 1.8rem; border-radius:60px; font-weight:500;"><i class="fas fa-laptop-code" style="color:var(--accent); margin-right:8px;"></i>Web Development</span>
+    </div>
+  </section>
+
+  <!-- EDUCATION & STRENGTHS -->
+  <section id="education">
+    <div class="section-title"><span></span> Education & Strengths</div>
+    <div class="edu-item">
+      <h4>B.E. Electronics & Communication Engineering</h4>
+      <div class="meta">AVS Engineering College, Salem · 2023 – 2027 | CGPA: 7.9</div>
+    </div>
+    <div class="edu-item">
+      <h4>HSE (Higher Secondary)</h4>
+      <div class="meta">Sri Sarada Matriculation Hr. Sec. School, Salem · 77%</div>
+    </div>
+    <div class="edu-item">
+      <h4>SSLC</h4>
+      <div class="meta">Sri Sarada Matriculation Hr. Sec. School, Salem · 100%</div>
+    </div>
+
+    <div style="margin: 1.5rem 0 1rem 0;">
+      <h4 style="font-weight:600; font-size:1.2rem; margin-bottom:0.6rem;"><i class="fas fa-star" style="color:var(--accent); margin-right:10px;"></i>Strengths</h4>
+      <ul class="strength-list">
+        <li><i class="fas fa-ear-listen"></i> Active Listener</li>
+        <li><i class="fas fa-microchip"></i> Rapid Technical Adaptation</li>
+        <li><i class="fas fa-bolt"></i> Self-Motivation</li>
+      </ul>
+    </div>
+
+    <div style="margin: 0.8rem 0 0 0;">
+      <h4 style="font-weight:600; font-size:1.2rem; margin-bottom:0.6rem;"><i class="fas fa-language" style="color:var(--accent); margin-right:10px;"></i>Languages</h4>
+      <span class="lang-badge">Tamil (Native)</span>
+      <span class="lang-badge">English (Professional)</span>
+    </div>
+  </section>
+
+  <!-- CONTACT & FOOTER -->
+  <div class="contact-bar">
+    <div class="social-links">
+      <a href="mailto:poornasrib1204@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      <a href="https://linkedin.com/in/poornasril204" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="#" aria-label="Dev"><i class="fab fa-dev"></i></a>
+    </div>
+    <div class="footer-note">
+      <i class="far fa-copyright"></i> 2026 Poornasri B · crafted with <i class="fas fa-heart" style="color: var(--accent);"></i>
+    </div>
+  </div>
+
+</div>
+
+<!-- small vanilla JS for smooth nav & console -->
+<script>
+  (function() {
+    // smooth scroll for nav links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          e.preventDefault();
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // console greeting
+    console.log('%c✨ Poornasri B · Portfolio', 'font-size:20px; font-weight:600; color:#6c8cff;');
+    console.log('%cElectronics & Communication · aspiring developer', 'font-size:14px; color:#b0bcdb;');
+
+    // dynamic year in footer
+    const footerNote = document.querySelector('.footer-note');
+    if (footerNote) {
+      const year = new Date().getFullYear();
+      footerNote.innerHTML = footerNote.innerHTML.replace('2026', year);
+    }
+  })();
+</script>
+</body>
+</html>
